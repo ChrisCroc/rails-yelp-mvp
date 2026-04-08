@@ -11,4 +11,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  resources :restaurants, except: [ :destroy, :update, :edit ] do
+    resources :reviews, only: [:new, :create, :show]
+  end
+
 end
